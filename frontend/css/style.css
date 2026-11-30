@@ -1,0 +1,808 @@
+/* =========================================================
+   1. COLORES
+   ========================================================= */
+:root {
+  --color-fondo: #f5f6f8;
+  --color-menu: #2f3e53;
+  --color-acento: #4a90d9;
+  --color-texto: #333;
+  --color-blanco: #ffffff;
+  --color-borde: #e3e6ea;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* =========================================================
+   3. ESTRUCTURA: menú a la izquierda, contenido a la derecha
+   ========================================================= */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   4. MENÚ DE FAMILIAS
+   ========================================================= */
+#menu {
+  background: var(--color-menu);
+  padding: 24px 16px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+#menu h3 {
+  color: var(--color-blanco);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 16px 8px;
+  opacity: 0.7;
+}
+
+#menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  margin: 0 0 6px 0;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #d9e0ea;
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#menu button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-blanco);
+}
+
+#menu button:focus-visible {
+  outline: none;
+  border-left-color: var(--color-acento);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-blanco);
+}
+
+/* =========================================================
+   5. ZONA CENTRAL
+   ========================================================= */
+#contenido {
+  padding: 20px 28px;
+}
+
+#contenido h3 {
+  color: var(--color-texto);
+  font-size: 20px;
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 8px;
+  margin: 0 0 24px 0;
+}
+
+/* =========================================================
+   6. TARJETAS GENÉRICAS
+   ========================================================= */
+.tarjeta {
+  background: var(--color-blanco);
+  border-left: 4px solid var(--color-acento);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* =========================================================
+   7. SUBFAMILIAS EN CUADRÍCULA
+   ========================================================= */
+.subfamilias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.subfamilias button {
+  min-height: 64px;
+  padding: 14px 16px;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-acento);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.subfamilias button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   8. PRODUCTOS EN CUADRÍCULA
+   ========================================================= */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.productos .tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding: 12px;
+  margin: 0;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.productos .tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.productos .tarjeta img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  background: #f0f2f5;
+}
+
+.productos .tarjeta p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-texto);
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.productos .tarjeta {
+  cursor: pointer;
+}
+
+/* ===== DETALLE DEL PRODUCTO ===== */
+
+/* Cuando hay un detalle abierto, la zona central se centra en pantalla */
+#contenido:has(.detalle) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 40px);
+}
+
+.detalle {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+  max-width: 1040px;
+  background: var(--color-blanco);
+  padding: 44px;
+  border-radius: 16px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.08);
+}
+
+.detalle-galeria {
+  width: 380px;
+}
+
+.detalle-foto {
+  width: 380px;
+  height: 380px;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f8;
+}
+
+.detalle-info {
+  min-width: 0;
+}
+
+#contenido .detalle-titulo {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-texto);
+  border: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.etiqueta {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6b7685;
+  margin: 26px 0 12px 0;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.opciones button {
+  padding: 9px 16px;
+  border: 1px solid #d5dbe3;
+  border-radius: 8px;
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.opciones button:hover:not(:disabled) {
+  border-color: var(--color-menu);
+}
+
+.opciones button.activo {
+  background: var(--color-menu);
+  border-color: var(--color-menu);
+  color: var(--color-blanco);
+}
+
+.opciones button:disabled {
+  background: #4a5568;
+  border-color: #4a5568;
+  color: #cbd5e0;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.precio-grande {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-borde);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-menu);
+}
+
+/* ===== BARRA SUPERIOR ===== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 32px;
+  background: var(--color-menu);
+  border-bottom: 2px solid var(--color-acento);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.navbar-marca {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-blanco);
+  white-space: nowrap;
+}
+
+.navbar-login {
+  padding: 8px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-blanco);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-login:hover {
+  background: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-menu);
+}
+
+/* ===== RECUADRO DE LOGIN ===== */
+
+.oculto {
+  display: none !important;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-caja {
+  width: 320px;
+  padding: 32px;
+  background: var(--color-blanco);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-caja h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: var(--color-texto);
+}
+
+.modal-caja input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.boton-principal,
+.boton-secundario {
+  padding: 11px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-principal {
+  border: none;
+  background: var(--color-menu);
+  color: var(--color-blanco);
+}
+
+.boton-secundario {
+  border: 1px solid var(--color-menu);
+  background: var(--color-blanco);
+  color: var(--color-menu);
+}
+
+.modal-cerrar {
+  background: none;
+  border: none;
+  color: #6b7685;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.modal-cambio {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.modal-cambio a {
+  color: var(--color-acento);
+}
+
+/* ===== ZONA DE SESIÓN EN LA BARRA ===== */
+
+#zona-sesion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-saludo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-blanco);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Punto verde delante del nombre, que indica que hay sesión iniciada */
+.navbar-saludo::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+/* Avatar */
+.navbar-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: var(--color-blanco);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mensaje-error {
+  color: #c0392b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Si el texto está vacío, el hueco no ocupa espacio */
+.mensaje-error:empty {
+  display: none;
+}
+
+.sin-articulos {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+}
+
+/* ===== Pantalla de bienvenida ===== */
+.bienvenida {
+    position: relative;
+    height: 800px;
+    border-radius: 16px;
+    overflow: hidden;
+    color: #ffffff;
+}
+.bienvenida-dibujo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.bienvenida::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(47, 62, 83, 0.85), rgba(47, 62, 83, 0.1));
+}
+.bienvenida-texto {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    max-width: 480px;
+    z-index: 1;
+}
+.bienvenida-texto h2 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.bienvenida-texto p {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Botón del carrito: mismo fondo que la barra, icono y número en blanco */
+.navbar .navbar-carrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-menu);
+    border: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.navbar .navbar-carrito svg {
+    stroke: #ffffff;
+}
+.navbar .navbar-carrito span {
+    color: #ffffff;
+}
+.navbar .navbar-carrito:hover {
+    background: var(--color-acento);
+}
+
+/* ===== Ventana del carrito (versión ordenada) ===== */
+.modal-carrito {
+    width: min(560px, 92vw);
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+}
+
+/* Cabecera oscura con el título */
+.modal-carrito h3 {
+    margin: 0;
+    padding: 22px 28px;
+    background: var(--color-menu);
+    color: var(--color-blanco);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Zona de la lista: con scroll si hay muchos productos */
+#carrito-lista {
+    padding: 8px 28px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+/* Mensaje cuando el carrito está vacío */
+#carrito-lista > p {
+    margin: 0;
+    padding: 28px 0;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+/* Cada producto: nombre a la izquierda, precio y botón a la derecha */
+.carrito-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.carrito-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.carrito-texto strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.carrito-texto span {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+}
+
+.carrito-precio {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-menu);
+    white-space: nowrap;
+}
+
+/* Botón Eliminar */
+.carrito-quitar {
+    padding: 6px 12px;
+    border: 1px solid #f1c4bd;
+    border-radius: 6px;
+    background: var(--color-blanco);
+    color: #c0392b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.carrito-quitar:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: var(--color-blanco);
+}
+
+/* Fila del total, con fondo suave */
+.modal-carrito .carrito-total-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 18px 28px;
+    background: var(--color-fondo);
+    font-size: 16px;
+    text-align: left;
+}
+
+/* Botón Cerrar */
+.modal-carrito .modal-cerrar {
+    margin: 20px 28px 24px;
+    padding: 12px;
+    border: 1px solid var(--color-menu);
+    border-radius: 8px;
+    background: var(--color-blanco);
+    color: var(--color-menu);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-carrito .modal-cerrar:hover {
+    background: var(--color-menu);
+    color: var(--color-blanco);
+}
+
+/* ===== Fila del precio y el botón de añadir ===== */
+.precio-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.precio-fila .precio-grande {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Botón Añadir al carrito: mismo color que la talla elegida */
+.precio-fila .boton-anadir {
+    margin: 0;
+    width: auto;
+    padding: 14px 30px;
+    background: var(--color-menu);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(47, 62, 83, 0.25);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.precio-fila .boton-anadir:hover:not(:disabled) {
+    background: #243244;
+    transform: translateY(-1px);
+}
+
+.precio-fila .boton-anadir:disabled {
+    background: #c5ccd6;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.modal-carrito .boton-principal {
+    margin: 20px 28px 0;
+    padding: 14px;
+    font-size: 15px;
+}
+
+/* ===== RESPONSIVE: pantallas medianas (tablets) ===== */
+@media (max-width: 1100px) {
+    .productos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detalle {
+        grid-template-columns: 1fr;   /* La foto y la info, una debajo de otra */
+        gap: 28px;
+    }
+
+    .detalle-galeria,
+    .detalle-foto {
+        width: 100%;
+    }
+
+    .detalle-foto {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* ===== RESPONSIVE: móviles ===== */
+@media (max-width: 768px) {
+    /* El menú deja de estar a la izquierda y pasa arriba */
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    #menu {
+        padding: 16px;
+    }
+
+    #menu button {
+        display: inline-block;
+        width: auto;
+        margin: 0 6px 6px 0;
+    }
+
+    #contenido {
+        padding: 20px 16px;
+    }
+
+    .navbar {
+        padding: 0 16px;
+    }
+
+    .navbar-marca {
+        display: none;   /* Se oculta el texto para que quepan los botones */
+    }
+
+    .subfamilias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .detalle {
+        padding: 20px;
+    }
+
+    .precio-fila {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bienvenida {
+        height: 280px;
+    }
+
+    .bienvenida-texto {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .bienvenida-texto h2 {
+        font-size: 24px;
+    }
+}
+
+/* ===== RESPONSIVE: móviles muy pequeños ===== */
+@media (max-width: 480px) {
+    .productos,
+    .subfamilias {
+        grid-template-columns: 1fr;
+    }
+}

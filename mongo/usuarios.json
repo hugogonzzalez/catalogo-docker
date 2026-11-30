@@ -1,0 +1,37 @@
+[{
+	"_id": {
+		"$oid": "6aeb5565d1a1661f09bfe2be"
+	},
+	"nombre": "Hugo",
+	"email": "hugo@gmail.com",
+	"password": "$2b$10$26zNxp4r98N4CMSXuJHVKe.qHoqJ1zI7gWaxQaYTPJzsq8C4166GG",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6aeb72f3d1a1661f09bfe2bf"
+	},
+	"nombre": "Marta",
+	"email": "marta@gmail.com",
+	"password": "$2b$10$ORH39SQQ2dojm.wmf2gd.uvQ8etZGW9CiCQoOg7cYP1Tbz1ozP13q",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6af1e6f8ca43ddf3561a82c8"
+	},
+	"nombre": "asda",
+	"email": "asda",
+	"password": "$2b$10$s7YC.ClXI.EO7J2ONOkMCOHiRdSDclRcRgRnn/1HJ2v7ZEom8oFbe",
+	"__v": 0
+},
+{
+	"_id": {
+		"$oid": "6afb713132ac50f5c04f6f7b"
+	},
+	"nombre": "Alvaro",
+	"email": "alvaro@gmail.com",
+	"password": "$2b$10$MMQJW/RzLBP4GNKx6XxW7u5OClr6OJJft6mnhhjhrQqHhQ0dhKuSu",
+	"__v": 0
+}]
+

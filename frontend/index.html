@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Catalogo Textil</title>
+</head>
+<body>
+    <header class="navbar">
+        <span class="navbar-logo">
+            <img src="img/logo.svg" alt="Logo">
+            <span class="navbar-marca">Catálogo Textil</span>
+        </span>
+        <div id="zona-sesion"></div>
+    </header>
+
+    <div class="layout">
+        <aside id="menu"></aside>
+
+        <main id="contenido">
+            <div class="bienvenida">
+                <img src="img/inicio.jpg" class="bienvenida-dibujo" alt="">
+                <div class="bienvenida-texto">
+                    <h2>Catálogo Textil</h2>
+                    <p>Elige una familia en el menú de la izquierda para ver sus productos.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Formulario Iniciar Sesion -->
+    <div id="modal-login" class="modal oculto">
+        <div class="modal-caja">
+            <h3>Iniciar sesión</h3>
+
+            <input id="login-email" type="email" placeholder="Email">
+            <input id="login-password" type="password" placeholder="Contraseña">
+
+            <p id="login-error" class="mensaje-error"></p>
+
+            <button class="boton-principal" onclick="login()">Entrar</button>
+            <button class="modal-cerrar" onclick="cerrarLogin()">Cerrar</button>
+
+            <p class="modal-cambio">
+                ¿No tienes cuenta? <a href="#" onclick="cambiarARegistro(); return false;">Regístrate</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Formulario Registro -->
+    <div id="modal-registro" class="modal oculto">
+        <div class="modal-caja">
+            <h3>Registrarse</h3>
+
+            <input id="registro-nombre" type="text" placeholder="Nombre">
+            <input id="registro-email" type="email" placeholder="Email">
+            <input id="registro-password" type="password" placeholder="Contraseña">
+
+            <p id="registro-error" class="mensaje-error"></p>
+
+            <button class="boton-principal" onclick="registrar()">Registrarse</button>
+            <button class="modal-cerrar" onclick="cerrarRegistro()">Cerrar</button>
+
+            <p class="modal-cambio">
+                ¿Ya tienes cuenta? <a href="#" onclick="cambiarALogin(); return false;">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Carrito -->
+    <div id="modal-carrito" class="modal oculto">
+        <div class="modal-caja modal-carrito">
+            <h3>Tu carrito</h3>
+
+            <div id="carrito-lista"></div>
+
+            <p class="carrito-total-linea">Total: <strong id="carrito-total">0.00 €</strong></p>
+
+            <button class="boton-principal" onclick="finalizarCompra()">Finalizar compra</button>
+
+            <button class="modal-cerrar" onclick="cerrarCarrito()">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
