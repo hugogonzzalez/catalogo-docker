@@ -2,7 +2,7 @@ services:
 
   mongo:
     build: ./mongo
-    image: catalogo-mongo
+    image: ghcr.io/hugogonzzalez/catalogo-mongo:1.0
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Falta MONGO_USER en .env}
@@ -18,7 +18,7 @@ services:
 
   backend:
     build: ./backend
-    image: catalogo-backend
+    image: ghcr.io/hugogonzzalez/catalogo-backend:1.0
     restart: unless-stopped
     environment:
       MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/catalogo-textil?authSource=admin
@@ -31,7 +31,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: catalogo-frontend
+    image: ghcr.io/hugogonzzalez/catalogo-frontend:1.0
     restart: unless-stopped
     ports:
       - "8080:80"
